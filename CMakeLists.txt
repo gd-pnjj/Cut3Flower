@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 project(Flower3D
     VERSION 1.1.2
     DESCRIPTION "Interactive 3D flower rendered with OpenGL"
+    HOMEPAGE_URL "https://github.com/gd-pnjj/Cut3Flower"
     LANGUAGES CXX
 )
 
@@ -92,7 +93,7 @@ set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
 set(CPACK_PACKAGE_INSTALL_DIRECTORY "Flower3D-${PROJECT_VERSION}")
 set(CPACK_PACKAGE_WARRANTY "Provided without warranty")
 set(CPACK_PACKAGE_CONTACT "Flower3D Maintainers")
-set(CPACK_PACKAGE_LICENSE "MIT")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/gd-pnjj/Cut3Flower")
 
 if(WIN32)
     set(CPACK_GENERATOR "WIX;ZIP")
