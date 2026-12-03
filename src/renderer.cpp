@@ -8,6 +8,7 @@
 #include <glm/gtc/type_ptr.hpp>
 #include <memory>
 #include <iostream>
+#include <cmath>
 
 struct Renderer::Impl {
     Shader shader;
@@ -83,7 +84,7 @@ struct Renderer::Impl {
 
         glm::mat4 model = glm::mat4(1.0f);
         model = glm::rotate(model, rotationAngle, glm::vec3(0.0f, 1.0f, 0.0f));
-        model = glm::rotate(model, 0.3f * sin(time * 0.5f), glm::vec3(1.0f, 0.0f, 0.0f));
+        model = glm::rotate(model, 0.3f * std::sin(time * 0.5f), glm::vec3(1.0f, 0.0f, 0.0f));
 
         shader.setUniform("model", glm::value_ptr(model), 1, false);
         shader.setUniform("view", glm::value_ptr(camera.getViewMatrix()), 1, false);
