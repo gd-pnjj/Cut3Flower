@@ -144,4 +144,7 @@ inline void load() {
 
 }
 
+// Declaration only - implementation in gl_loader.cpp
+void initialize();
+
 } // namespace gl

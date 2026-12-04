@@ -1,10 +1,14 @@
 #include "flower.h"
+#include "logger.h"
 #include <glm/gtc/constants.hpp>
 #include <cmath>
 
 Flower::Flower(int petalCount, int petalSegments, float petalLength, float petalWidth)
     : petalCount_(petalCount), petalSegments_(petalSegments), petalLength_(petalLength), petalWidth_(petalWidth) {
+    FLOG_TRACE("Generating flower geometry: petalCount={}, petalSegments={}, petalLength={}, petalWidth={}",
+               petalCount, petalSegments, petalLength, petalWidth);
     generateGeometry();
+    FLOG_DEBUG("Generated flower - vertices: {}, indices: {}", vertices_.size(), indices_.size());
 }
 
 const std::vector<Vertex>& Flower::getVertices() const {
@@ -24,6 +28,7 @@ int Flower::getIndexCount() const {
 }
 
 void Flower::generateGeometry() {
+    FLOG_TRACE("Starting flower geometry generation");
     vertices_.clear();
     indices_.clear();
     unsigned int indexOffset = 0;
@@ -32,17 +37,19 @@ void Flower::generateGeometry() {
     generateStem(vertices_, indices_, indexOffset);
 
     for (int i = 0; i < petalCount_; ++i) {
-        float angleOffset = (2.0f * glm::pi<float>() * i) / petalCount_;
+        float angleOffset = (2.0f * glm::pi<float>() * static_cast<float>(i)) / static_cast<float>(petalCount_);
         generatePetal(angleOffset, vertices_, indices_, indexOffset);
     }
+    FLOG_TRACE("Flower geometry generation complete - total vertices: {}, indices: {}", vertices_.size(), indices_.size());
 }
 
 void Flower::generatePetal(float angleOffset, std::vector<Vertex>& vertices, std::vector<unsigned int>& indices, unsigned int& indexOffset) {
     const float baseRadius = 0.15f;
     const float centerY = 0.0f;
 
+    FLOG_TRACE("Generating petal at angle offset: {}, segments: {}", angleOffset, petalSegments_);
     for (int seg = 0; seg <= petalSegments_; ++seg) {
-        float t = static_cast<float>(seg) / petalSegments_;
+        float t = static_cast<float>(seg) / static_cast<float>(petalSegments_);
         float angle = angleOffset;
         
         float width = petalWidth_ * sin(t * glm::pi<float>());
@@ -83,6 +90,7 @@ void Flower::generateCenter(std::vector<Vertex>& vertices, std::vector<unsigned 
     const float radius = 0.15f;
     const float height = 0.05f;
 
+    FLOG_TRACE("Generating flower center - segments: {}, radius: {}", segments, radius);
     Vertex center;
     center.position = glm::vec3(0.0f, height, 0.0f);
     center.normal = glm::vec3(0.0f, 1.0f, 0.0f);
@@ -90,7 +98,7 @@ void Flower::generateCenter(std::vector<Vertex>& vertices, std::vector<unsigned 
     vertices.push_back(center);
 
     for (int i = 0; i <= segments; ++i) {
-        float angle = (2.0f * glm::pi<float>() * i) / segments;
+        float angle = (2.0f * glm::pi<float>() * static_cast<float>(i)) / static_cast<float>(segments);
         float x = radius * cos(angle);
         float z = radius * sin(angle);
 
@@ -114,10 +122,11 @@ void Flower::generateStem(std::vector<Vertex>& vertices, std::vector<unsigned in
     const float radius = 0.03f;
     const float length = 1.5f;
 
+    FLOG_TRACE("Generating flower stem - segments: {}, radius: {}, length: {}", segments, radius, length);
     for (int ring = 0; ring <= 2; ++ring) {
-        float y = -length * ring / 2.0f;
+        float y = -length * static_cast<float>(ring) / 2.0f;
         for (int i = 0; i <= segments; ++i) {
-            float angle = (2.0f * glm::pi<float>() * i) / segments;
+            float angle = (2.0f * glm::pi<float>() * static_cast<float>(i)) / static_cast<float>(segments);
             float x = radius * cos(angle);
             float z = radius * sin(angle);
 

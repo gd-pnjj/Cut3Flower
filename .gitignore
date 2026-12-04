@@ -69,3 +69,10 @@ Testing/
 
 # reports
 REPORT.md
+
+# Cpack generated files
+Flower3D-*-Darwin*
+_CPack_Packages/
+
+# Test Install
+install-test/

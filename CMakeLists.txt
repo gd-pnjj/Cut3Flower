@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(Flower3D
-    VERSION 1.1.2
+    VERSION 1.1.3
     DESCRIPTION "Interactive 3D flower rendered with OpenGL"
     HOMEPAGE_URL "https://github.com/gd-pnjj/Cut3Flower"
     LANGUAGES CXX
@@ -35,7 +35,17 @@ FetchContent_Declare(
     GIT_TAG        8d1fd52e5ab5590e2c81768ace50c72bae28f2ed # 1.0.3
 )
 
-FetchContent_MakeAvailable(glfw glm)
+# spdlog (automated, header-only, pinned to immutable release commit: 1.14.1)
+set(SPDLOG_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SPDLOG_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(SPDLOG_FMT_EXTERNAL OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    spdlog
+    GIT_REPOSITORY https://github.com/gabime/spdlog.git
+    GIT_TAG        v1.14.1
+)
+
+FetchContent_MakeAvailable(glfw glm spdlog)
 
 # OpenGL: system dependency (not fetched)
 find_package(OpenGL REQUIRED)
@@ -49,6 +59,7 @@ add_executable(flower3d
     src/flower.cpp
     src/shader.cpp
     src/gl_loader.cpp
+    src/logger.cpp
 )
 
 # Generated project metadata (version)
@@ -66,6 +77,7 @@ target_include_directories(flower3d PRIVATE
 target_link_libraries(flower3d PRIVATE
     glfw
     glm::glm
+    spdlog::spdlog
     OpenGL::GL
 )
 

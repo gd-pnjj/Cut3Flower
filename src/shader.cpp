@@ -1,10 +1,11 @@
 #include "shader.h"
 #include "gl_loader.h"
+#include "logger.h"
 #include <fstream>
 #include <sstream>
-#include <iostream>
 
 Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath) {
+    FLOG_TRACE("Loading shader: {} + {}", vertexPath, fragmentPath);
     std::string vertexCode = readFile(vertexPath);
     std::string fragmentCode = readFile(fragmentPath);
 
@@ -29,6 +30,8 @@ Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath) {
 
     gl::glDeleteShader(vertex);
     gl::glDeleteShader(fragment);
+    
+    FLOG_DEBUG("Shader created successfully - program ID: {}", program_);
 }
 
 Shader::~Shader() {
@@ -96,13 +99,17 @@ void Shader::checkCompileErrors(GLuint shader, const std::string& type) const {
         gl::glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
         if (!success) {
             gl::glGetShaderInfoLog(shader, 1024, nullptr, infoLog);
-            std::cerr << "ERROR::SHADER_COMPILATION_ERROR of type: " << type << "\n" << infoLog << "\n";
+            FLOG_ERROR("Shader compilation error ({}) : {}", type, infoLog);
+        } else {
+            FLOG_TRACE("Shader compiled successfully: {}", type);
         }
     } else {
         gl::glGetProgramiv(shader, GL_LINK_STATUS, &success);
         if (!success) {
             gl::glGetProgramInfoLog(shader, 1024, nullptr, infoLog);
-            std::cerr << "ERROR::PROGRAM_LINKING_ERROR of type: " << type << "\n" << infoLog << "\n";
+            FLOG_ERROR("Program linking error: {}", infoLog);
+        } else {
+            FLOG_TRACE("Program linked successfully");
         }
     }
 }
@@ -110,10 +117,11 @@ void Shader::checkCompileErrors(GLuint shader, const std::string& type) const {
 std::string Shader::readFile(const std::string& path) const {
     std::ifstream file(path);
     if (!file.is_open()) {
-        std::cerr << "ERROR::SHADER::FILE_NOT_FOUND: " << path << "\n";
+        FLOG_ERROR("Shader file not found: {}", path);
         return "";
     }
     std::stringstream stream;
     stream << file.rdbuf();
+    FLOG_TRACE("Read shader file: {} ({} bytes)", path, stream.str().size());
     return stream.str();
 }

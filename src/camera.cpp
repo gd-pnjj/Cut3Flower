@@ -1,14 +1,17 @@
 #include "camera.h"
+#include "logger.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <algorithm>
 #include <cmath>
 
 Camera::Camera(float fov, float aspect, float near, float far)
     : fov_(fov), aspect_(aspect), near_(near), far_(far) {
+    FLOG_TRACE("Creating camera: fov={}, aspect={}, near={}, far={}", fov, aspect, near, far);
     updateCameraVectors();
 }
 
 void Camera::processMouseMovement(float xoffset, float yoffset, bool constrainPitch) {
+    FLOG_TRACE("Camera mouse movement: xoffset={}, yoffset={}", xoffset, yoffset);
     xoffset *= mouseSensitivity_;
     yoffset *= mouseSensitivity_;
 
@@ -24,16 +27,19 @@ void Camera::processMouseMovement(float xoffset, float yoffset, bool constrainPi
 }
 
 void Camera::startOrbit() {
+    FLOG_TRACE("Camera start orbit - target: ({}, {}, {})", target_.x, target_.y, target_.z);
     target_ = position_ + front_ * distance_;
 }
 
 void Camera::endOrbit() {
+    FLOG_TRACE("Camera end orbit");
     yaw_ = glm::degrees(std::atan2(front_.z, front_.x));
     pitch_ = glm::degrees(std::asin(std::clamp(front_.y, -1.0f, 1.0f)));
     viewDirty_ = true;
 }
 
 void Camera::processOrbit(float xoffset, float yoffset) {
+    FLOG_TRACE("Camera orbit: xoffset={}, yoffset={}", xoffset, yoffset);
     xoffset *= mouseSensitivity_;
     yoffset *= mouseSensitivity_;
 
@@ -55,6 +61,7 @@ void Camera::processOrbit(float xoffset, float yoffset) {
 }
 
 void Camera::processMouseScroll(float yoffset) {
+    FLOG_TRACE("Camera scroll: yoffset={}", yoffset);
     fov_ -= yoffset * scrollSensitivity_;
     fov_ = std::clamp(fov_, 1.0f, 90.0f);
     projectionDirty_ = true;
@@ -86,6 +93,7 @@ const glm::vec3& Camera::getPosition() const {
 }
 
 void Camera::setAspectRatio(float aspect) {
+    FLOG_TRACE("Camera aspect ratio changed: {}", aspect);
     aspect_ = aspect;
     projectionDirty_ = true;
 }

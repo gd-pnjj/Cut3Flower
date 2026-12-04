@@ -8,8 +8,9 @@ Lightweight desktop app rendering an interactive rotating 3D flower with OpenGL.
 - **Versioning convention:** [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
   - `1.0.0` — initial release
   - `1.1.0` — minor update (added `quick_test.py`)
-  - `1.1.3` — patch updates (added github workflow, clang-tidy static analysis,...)
-- **Canonical source:** the version is defined once in the root `CMakeLists.txt` (`project(Flower3D VERSION 1.1.2 ...)`) and reused from `${PROJECT_VERSION}` (e.g. generated C++ metadata in `build/generated/version.h`). Avoid duplicating the version string elsewhere.
+  - `1.1.2` — patch updates (CMake/build-system work and the preceding patch commit)
+  - `1.1.3` — patch updates (clang-tidy with automatic commit hook, logger, )
+- **Canonical source:** the version is defined once in the root `CMakeLists.txt` (`project(Flower3D VERSION 1.1.3 ...)`) and reused from `${PROJECT_VERSION}` (e.g. generated C++ metadata in `build/generated/version.h`). Avoid duplicating the version string elsewhere.
 - **Git tags:** no version tags are currently present in this repository. If releases are tagged later, use the form `vMAJOR.MINOR.PATCH` (e.g. `v1.1.2`) corresponding to the CMake project version. Do not create or push tags without explicit authorization.
 
 ## Dependencies

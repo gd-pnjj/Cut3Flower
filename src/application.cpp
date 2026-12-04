@@ -2,8 +2,8 @@
 #include "renderer.h"
 #include "camera.h"
 #include "gl_loader.h"
+#include "logger.h"
 #include <GLFW/glfw3.h>
-#include <iostream>
 #include <chrono>
 
 struct Application::Impl {
@@ -34,7 +34,7 @@ Application::Application(int width, int height, const char* title)
     pImpl_->height_ = height;
     pImpl_->title_ = title;
     pImpl_->renderer_ = std::make_unique<Renderer>();
-    pImpl_->camera_ = std::make_unique<Camera>(45.0f, static_cast<float>(width) / height, 0.1f, 100.0f);
+    pImpl_->camera_ = std::make_unique<Camera>(45.0f, static_cast<float>(width) / static_cast<float>(height), 0.1f, 100.0f);
     pImpl_->lastTime_ = std::chrono::steady_clock::now();
 }
 
@@ -43,10 +43,12 @@ Application::~Application() {
 }
 
 bool Application::initialize() {
+    FLOG_TRACE("Initializing GLFW");
     if (!glfwInit()) {
-        std::cerr << "Failed to initialize GLFW\n";
+        FLOG_ERROR("Failed to initialize GLFW");
         return false;
     }
+    FLOG_DEBUG("GLFW initialized: {}", glfwGetVersionString());
 
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -66,10 +68,11 @@ bool Application::initialize() {
         }
     }
     if (!pImpl_->window_) {
-        std::cerr << "Failed to create GLFW window\n";
+        FLOG_ERROR("Failed to create GLFW window");
         glfwTerminate();
         return false;
     }
+    FLOG_INFO("Window created: {}x{} '{}'", pImpl_->width_, pImpl_->height_, pImpl_->title_);
 
     glfwMakeContextCurrent(pImpl_->window_);
     glfwSetFramebufferSizeCallback(pImpl_->window_, framebufferSizeCallback);
@@ -78,7 +81,7 @@ bool Application::initialize() {
     glfwSetWindowUserPointer(pImpl_->window_, this);
 
     // Initialize GL loader
-    gl::load();
+    gl::initialize();
 
     gl::glEnable(GL_DEPTH_TEST);
     gl::glEnable(GL_CULL_FACE);
@@ -91,6 +94,7 @@ bool Application::initialize() {
 }
 
 void Application::run() {
+    FLOG_INFO("Starting render loop");
     while (!glfwWindowShouldClose(pImpl_->window_)) {
         auto currentTime = std::chrono::steady_clock::now();
         pImpl_->deltaTime_ = std::chrono::duration<float>(currentTime - pImpl_->lastTime_).count();
@@ -103,6 +107,7 @@ void Application::run() {
         glfwSwapBuffers(pImpl_->window_);
         glfwPollEvents();
     }
+    FLOG_INFO("Render loop ended");
 }
 
 void Application::shutdown() {
@@ -156,10 +161,11 @@ void Application::render() {
 void Application::framebufferSizeCallback(GLFWwindow* window, int width, int height) {
     Application* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
     if (app) {
+        FLOG_DEBUG("Framebuffer resize: {}x{}", width, height);
         app->pImpl_->width_ = width;
         app->pImpl_->height_ = height;
         app->pImpl_->renderer_->resize(width, height);
-        app->pImpl_->camera_->setAspectRatio(static_cast<float>(width) / height);
+        app->pImpl_->camera_->setAspectRatio(static_cast<float>(width) / static_cast<float>(height));
     }
 }
 

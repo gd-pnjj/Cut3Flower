@@ -3,6 +3,7 @@
 #include "camera.h"
 #include "flower.h"
 #include "gl_loader.h"
+#include "logger.h"
 #include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -20,14 +21,21 @@ struct Renderer::Impl {
     Impl() : flower(8, 16, 1.0f, 0.5f) {}
 
     ~Impl() {
-        cleanup();
+        try {
+            cleanup();
+        } catch (...) {
+            std::cerr << "Renderer cleanup failed\n";
+        }
     }
 
     void initialize() {
         if (initialized_) return;
 
+        FLOG_TRACE("Creating shader from shaders/flower.vert and shaders/flower.frag");
         shader = Shader("shaders/flower.vert", "shaders/flower.frag");
+        FLOG_DEBUG("Shader program ID: {}", shader.getProgram());
 
+        FLOG_TRACE("Generating VAO/VBO/EBO");
         gl::glGenVertexArrays(1, &vao_);
         gl::glGenBuffers(1, &vbo_);
         gl::glGenBuffers(1, &ebo_);
@@ -36,13 +44,13 @@ struct Renderer::Impl {
 
         gl::glBindBuffer(GL_ARRAY_BUFFER, vbo_);
         gl::glBufferData(GL_ARRAY_BUFFER, 
-            flower.getVertices().size() * sizeof(Vertex), 
+            static_cast<GLsizeiptr>(flower.getVertices().size() * sizeof(Vertex)), 
             flower.getVertices().data(), 
             GL_STATIC_DRAW);
 
         gl::glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo_);
         gl::glBufferData(GL_ELEMENT_ARRAY_BUFFER, 
-            flower.getIndices().size() * sizeof(unsigned int), 
+            static_cast<GLsizeiptr>(flower.getIndices().size() * sizeof(unsigned int)), 
             flower.getIndices().data(), 
             GL_STATIC_DRAW);
 
@@ -58,10 +66,13 @@ struct Renderer::Impl {
         gl::glBindVertexArray(0);
 
         initialized_ = true;
+        FLOG_INFO("Renderer initialized - VAO: {}, vertices: {}, indices: {}", 
+                  vao_, flower.getVertices().size(), flower.getIndices().size());
     }
 
     void cleanup() {
         if (vao_) {
+            FLOG_TRACE("Cleaning up renderer resources - VAO: {}, VBO: {}, EBO: {}", vao_, vbo_, ebo_);
             gl::glDeleteVertexArrays(1, &vao_);
             vao_ = 0;
         }
