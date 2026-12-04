@@ -1,3 +1,7 @@
+/**
+ * @file main.cpp
+ * @brief Program entry point: logger setup and application run.
+ */
 #include "application.h"
 #include "logger.h"
 #include "version.h"

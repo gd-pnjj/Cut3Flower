@@ -1,3 +1,7 @@
+/**
+ * @file gl_loader.h
+ * @brief Minimal runtime OpenGL function loader built on glfwGetProcAddress.
+ */
 #pragma once
 
 #include <GLFW/glfw3.h>

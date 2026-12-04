@@ -1,3 +1,7 @@
+/**
+ * @file logger.h
+ * @brief Singleton logger with console and rotating file sinks (spdlog).
+ */
 #pragma once
 
 #include <string>

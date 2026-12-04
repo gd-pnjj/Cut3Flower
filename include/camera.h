@@ -1,3 +1,7 @@
+/**
+ * @file camera.h
+ * @brief Interactive camera with orbit, pan and zoom controls.
+ */
 #pragma once
 
 #include <glm/glm.hpp>

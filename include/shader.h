@@ -1,3 +1,7 @@
+/**
+ * @file shader.h
+ * @brief RAII shader program wrapper with uniform setters.
+ */
 #pragma once
 
 #include <string>

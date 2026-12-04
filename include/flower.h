@@ -1,3 +1,7 @@
+/**
+ * @file flower.h
+ * @brief Procedural flower mesh generation (petals, center, stem).
+ */
 #pragma once
 
 #include <vector>

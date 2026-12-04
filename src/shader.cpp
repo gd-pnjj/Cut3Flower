@@ -1,3 +1,7 @@
+/**
+ * @file shader.cpp
+ * @brief Implementation of shader compilation, linking and uniforms.
+ */
 #include "shader.h"
 #include "gl_loader.h"
 #include "logger.h"

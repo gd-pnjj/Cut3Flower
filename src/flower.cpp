@@ -1,3 +1,7 @@
+/**
+ * @file flower.cpp
+ * @brief Implementation of procedural flower geometry generation.
+ */
 #include "flower.h"
 #include "logger.h"
 #include <glm/gtc/constants.hpp>

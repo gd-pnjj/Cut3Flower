@@ -78,3 +78,4 @@ _CPack_Packages/
 install-test/
 
 .vscode/
+docs/html/

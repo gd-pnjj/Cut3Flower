@@ -1,3 +1,7 @@
+/**
+ * @file application.h
+ * @brief Application lifecycle and window/input orchestration.
+ */
 #pragma once
 
 #include <memory>

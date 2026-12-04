@@ -1,3 +1,7 @@
+/**
+ * @file application.cpp
+ * @brief Implementation of the application lifecycle and GLFW callbacks.
+ */
 #include "application.h"
 #include "renderer.h"
 #include "camera.h"

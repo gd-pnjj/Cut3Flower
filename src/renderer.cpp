@@ -1,3 +1,7 @@
+/**
+ * @file renderer.cpp
+ * @brief Implementation of the OpenGL render pipeline.
+ */
 #include "renderer.h"
 #include "shader.h"
 #include "camera.h"

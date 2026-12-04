@@ -209,3 +209,12 @@ pre-commit install
 From now on, clang-tidy runs on the staged `.cpp` files at every `git commit`
 (config: [`.pre-commit-config.yaml`](./.pre-commit-config.yaml)).
 Run it on everything with `pre-commit run --all-files`.
+
+## Documentation (Doxygen)
+
+Regenerate the API docs from the `Doxyfile` and open them:
+
+```bash
+doxygen Doxyfile
+open docs/html/index.html
+```

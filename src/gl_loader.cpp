@@ -1,3 +1,7 @@
+/**
+ * @file gl_loader.cpp
+ * @brief Loads OpenGL entry points and logs context information.
+ */
 #include "gl_loader.h"
 #include "logger.h"
 #include <GLFW/glfw3.h>

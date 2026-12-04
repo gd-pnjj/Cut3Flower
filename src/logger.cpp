@@ -1,3 +1,7 @@
+/**
+ * @file logger.cpp
+ * @brief Implementation of the singleton logger and its sinks.
+ */
 #include "logger.h"
 #include <spdlog/pattern_formatter.h>
 #include <chrono>

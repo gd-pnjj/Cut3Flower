@@ -1,3 +1,7 @@
+/**
+ * @file renderer.h
+ * @brief OpenGL renderer owning shader, mesh and framebuffer state.
+ */
 #pragma once
 
 #include <memory>

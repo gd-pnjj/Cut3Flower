@@ -1,3 +1,7 @@
+/**
+ * @file camera.cpp
+ * @brief Implementation of camera movement and matrix computation.
+ */
 #include "camera.h"
 #include "logger.h"
 #include <glm/gtc/matrix_transform.hpp>
