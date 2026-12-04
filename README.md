@@ -4,11 +4,11 @@ Lightweight desktop app rendering an interactive rotating 3D flower with OpenGL.
 
 ## Project version
 
-- **Current version:** `1.1.2`
+- **Current version:** `1.1.3`
 - **Versioning convention:** [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
   - `1.0.0` — initial release
   - `1.1.0` — minor update (added `quick_test.py`)
-  - `1.1.2` — patch updates (current CMake/build-system work and the preceding patch commit)
+  - `1.1.3` — patch updates (added github workflow, clang-tidy static analysis,...)
 - **Canonical source:** the version is defined once in the root `CMakeLists.txt` (`project(Flower3D VERSION 1.1.2 ...)`) and reused from `${PROJECT_VERSION}` (e.g. generated C++ metadata in `build/generated/version.h`). Avoid duplicating the version string elsewhere.
 - **Git tags:** no version tags are currently present in this repository. If releases are tagged later, use the form `vMAJOR.MINOR.PATCH` (e.g. `v1.1.2`) corresponding to the CMake project version. Do not create or push tags without explicit authorization.
 
@@ -121,3 +121,83 @@ Run from the project root so the `shaders/` directory can be resolved.
 - Shift + left drag: orbit around current view target
 - Scroll: zoom
 - Esc: quit
+
+## Static analysis (clang-tidy)
+
+The rules for the static analysis are defined in [`.clang-tidy`](./.clang-tidy).
+Below a step-by-step tutorial :
+
+### 1. Install clang-tidy
+
+**macOS**
+```bash
+brew install llvm
+export PATH="$(brew --prefix llvm)/bin:$PATH"   # llvm is keg-only
+
+# to make the clan-tidy command permanent in Zsh shell
+echo 'export PATH="$(brew --prefix llvm)/bin:$PATH"' >> ~/.zshrc 
+source ~/.zshrc
+```
+
+**Ubuntu / Debian**
+```bash
+sudo apt update
+sudo apt install clang-tidy
+```
+
+**Windows** (PowerShell)
+```powershell
+winget install LLVM.LLVM
+winget install Kitware.CMake
+winget install Ninja-build.Ninja # needed to generate compile_commands.json
+# restart the terminal so clang-tidy is on PATH
+```
+
+Check the install with `clang-tidy --version`.
+
+### 2. Generate the compilation database
+
+clang-tidy needs `compile_commands.json` to know your compiler flags and
+include paths:
+
+#### MacOS and Ubuntu / Debian
+
+```bash
+cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+```
+
+#### Windows (using Ninja)
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+```
+
+### 3. Run the analysis
+
+**macOS / Ubuntu**
+```bash
+clang-tidy -p build src/*.cpp
+```
+
+**Windows** (PowerShell)
+```powershell
+Get-ChildItem src -Recurse -Include *.cpp | ForEach-Object { clang-tidy -p build $_.FullName }
+```
+
+
+Warnings from `bugprone-*` and `clang-analyzer-*` are treated as errors
+(see `.clang-tidy`), so the command exits with a non-zero code if one is found.
+
+### 4. Automatic analysis on commit (pre-commit)
+
+Install [pre-commit](https://pre-commit.com) (`brew install pre-commit` on macOS,
+`pipx install pre-commit` on Ubuntu/Windows), then, once per clone:
+
+```bash
+cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+pre-commit install
+```
+
+From now on, clang-tidy runs on the staged `.cpp` files at every `git commit`
+(config: [`.pre-commit-config.yaml`](./.pre-commit-config.yaml)).
+Run it on everything with `pre-commit run --all-files`.

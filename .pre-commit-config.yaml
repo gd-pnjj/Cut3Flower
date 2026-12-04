@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: clang-tidy
+        name: clang-tidy
+        entry: clang-tidy -p build --quiet
+        language: system
+        files: \.(cpp|cc|cxx)$
+        pass_filenames: true
