@@ -5,5 +5,5 @@ repos:
         name: clang-tidy
         entry: /opt/homebrew/opt/llvm/bin/clang-tidy -p build --quiet
         language: system
-        files: \.(cpp|cc|cxx)$
+        files: ^src/.*\.(cpp|cc|cxx)$
         pass_filenames: true

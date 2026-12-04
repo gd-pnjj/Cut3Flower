@@ -4,7 +4,7 @@
 #include <fstream>
 #include <sstream>
 
-Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath) {
+Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath) : program_(gl::glCreateProgram()) {
     FLOG_TRACE("Loading shader: {} + {}", vertexPath, fragmentPath);
     std::string vertexCode = readFile(vertexPath);
     std::string fragmentCode = readFile(fragmentPath);
@@ -22,7 +22,7 @@ Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath) {
     gl::glCompileShader(fragment);
     checkCompileErrors(fragment, "FRAGMENT");
 
-    program_ = gl::glCreateProgram();
+    
     gl::glAttachShader(program_, vertex);
     gl::glAttachShader(program_, fragment);
     gl::glLinkProgram(program_);
@@ -89,15 +89,15 @@ void Shader::setUniform(const std::string& name, const float* value, int count) 
 }
 
 void Shader::setUniform(const std::string& name, const float* matrix, int count, bool transpose) const {
-    gl::glUniformMatrix4fv(gl::glGetUniformLocation(program_, name.c_str()), count, transpose, matrix);
+    gl::glUniformMatrix4fv(gl::glGetUniformLocation(program_, name.c_str()), count, static_cast<GLboolean>(transpose), matrix);
 }
 
-void Shader::checkCompileErrors(GLuint shader, const std::string& type) const {
-    GLint success;
+void Shader::checkCompileErrors(GLuint shader, const std::string& type) {
+    GLint success = 0;
     char infoLog[1024];
     if (type != "PROGRAM") {
         gl::glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-        if (!success) {
+        if (success == 0) {
             gl::glGetShaderInfoLog(shader, 1024, nullptr, infoLog);
             FLOG_ERROR("Shader compilation error ({}) : {}", type, infoLog);
         } else {
@@ -105,7 +105,7 @@ void Shader::checkCompileErrors(GLuint shader, const std::string& type) const {
         }
     } else {
         gl::glGetProgramiv(shader, GL_LINK_STATUS, &success);
-        if (!success) {
+        if (success == 0) {
             gl::glGetProgramInfoLog(shader, 1024, nullptr, infoLog);
             FLOG_ERROR("Program linking error: {}", infoLog);
         } else {
@@ -114,7 +114,7 @@ void Shader::checkCompileErrors(GLuint shader, const std::string& type) const {
     }
 }
 
-std::string Shader::readFile(const std::string& path) const {
+std::string Shader::readFile(const std::string& path) {
     std::ifstream file(path);
     if (!file.is_open()) {
         FLOG_ERROR("Shader file not found: {}", path);

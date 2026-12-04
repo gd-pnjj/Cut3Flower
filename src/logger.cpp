@@ -105,15 +105,18 @@ Logger::~Logger() {
 }
 
 void Logger::setConsoleLevel(LogLevel level) {
-    if (consoleSink_) consoleSink_->set_level(level);
+    if (consoleSink_) { consoleSink_->set_level(level);
+}
 }
 
 void Logger::setFileLevel(LogLevel level) {
-    if (fileSink_) fileSink_->set_level(level);
+    if (fileSink_) { fileSink_->set_level(level);
+}
 }
 
 void Logger::setGlobalLevel(LogLevel level) {
-    if (logger_) logger_->set_level(level);
+    if (logger_) { logger_->set_level(level);
+}
 }
 
 LogLevel Logger::getConsoleLevel() const {
@@ -136,7 +139,8 @@ std::filesystem::path Logger::getLogFilePath() const {
 }
 
 void Logger::flush() {
-    if (logger_) logger_->flush();
+    if (logger_) { logger_->flush();
+}
 }
 
 } // namespace flower3d

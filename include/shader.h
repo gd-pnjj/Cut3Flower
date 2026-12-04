@@ -16,7 +16,7 @@ public:
     Shader& operator=(Shader&& other) noexcept;
 
     void use() const;
-    GLuint getProgram() const;
+    [[nodiscard]] GLuint getProgram() const;
 
     void setUniform(const std::string& name, bool value) const;
     void setUniform(const std::string& name, int value) const;
@@ -28,6 +28,6 @@ public:
 
 private:
     GLuint program_{0};
-    void checkCompileErrors(GLuint shader, const std::string& type) const;
-    std::string readFile(const std::string& path) const;
+    static void checkCompileErrors(GLuint shader, const std::string& type) ;
+    [[nodiscard]] static std::string readFile(const std::string& path) ;
 };

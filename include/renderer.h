@@ -19,7 +19,7 @@ public:
 
     void initialize();
     void render(const Camera& camera, float rotationAngle, float time);
-    void resize(int width, int height);
+    static void resize(int width, int height);
     void cleanup();
 
 private:

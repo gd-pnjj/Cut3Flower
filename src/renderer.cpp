@@ -29,7 +29,8 @@ struct Renderer::Impl {
     }
 
     void initialize() {
-        if (initialized_) return;
+        if (initialized_) { return;
+}
 
         FLOG_TRACE("Creating shader from shaders/flower.vert and shaders/flower.frag");
         shader = Shader("shaders/flower.vert", "shaders/flower.frag");
@@ -55,7 +56,7 @@ struct Renderer::Impl {
             GL_STATIC_DRAW);
 
         gl::glEnableVertexAttribArray(0);
-        gl::glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
+        gl::glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)nullptr);
 
         gl::glEnableVertexAttribArray(1);
         gl::glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, normal));
@@ -71,28 +72,29 @@ struct Renderer::Impl {
     }
 
     void cleanup() {
-        if (vao_) {
+        if (vao_ != 0u) {
             FLOG_TRACE("Cleaning up renderer resources - VAO: {}, VBO: {}, EBO: {}", vao_, vbo_, ebo_);
             gl::glDeleteVertexArrays(1, &vao_);
             vao_ = 0;
         }
-        if (vbo_) {
+        if (vbo_ != 0u) {
             gl::glDeleteBuffers(1, &vbo_);
             vbo_ = 0;
         }
-        if (ebo_) {
+        if (ebo_ != 0u) {
             gl::glDeleteBuffers(1, &ebo_);
             ebo_ = 0;
         }
         initialized_ = false;
     }
 
-    void render(const Camera& camera, float rotationAngle, float time) {
-        if (!initialized_) return;
+    void render(const Camera& camera, float rotationAngle, float time) const {
+        if (!initialized_) { return;
+}
 
         shader.use();
 
-        glm::mat4 model = glm::mat4(1.0f);
+        auto model = glm::mat4(1.0f);
         model = glm::rotate(model, rotationAngle, glm::vec3(0.0f, 1.0f, 0.0f));
         model = glm::rotate(model, 0.3f * std::sinf(time * 0.5f), glm::vec3(1.0f, 0.0f, 0.0f));
 
@@ -113,7 +115,7 @@ struct Renderer::Impl {
         shader.setUniform("viewPos", camera.getPosition());
 
         gl::glBindVertexArray(vao_);
-        gl::glDrawElements(GL_TRIANGLES, flower.getIndexCount(), GL_UNSIGNED_INT, 0);
+        gl::glDrawElements(GL_TRIANGLES, flower.getIndexCount(), GL_UNSIGNED_INT, nullptr);
         gl::glBindVertexArray(0);
     }
 };

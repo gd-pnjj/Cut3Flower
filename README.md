@@ -71,11 +71,18 @@ cmake --build build
 The configured project version is reported by CMake and embedded in the generated header `build/generated/version.h` (from `${PROJECT_VERSION}`); the application prints and uses `Flower3D v1.1.2` at runtime.
 
 ## Tests
-Tests are integrated with CTest (enabled by default via `BUILD_TESTING=ON`). From the project root after configuring/building:
+Tests are integrated with CTest with Google Test (enabled by default via `BUILD_TESTING=ON`). From the project root after configuring/building:
 ```bash
 ctest --test-dir build --output-on-failure
 ```
-This runs the C++ unit tests (e.g. `flower_geometry`, which validates generated flower geometry without requiring a display/GPU).
+This runs **46 unit tests** across 5 modules:
+- **Flower** (1) — geometry generation validation
+- **Camera** (11) — view/projection matrices, orbit/pan/zoom, boundary clamping
+- **Logger** (17) — singleton, log levels, formatting, thread safety, file rotation
+- **Shader** (7) — compile/link, RAII move semantics, uniform binding
+- **Renderer** (11) — VAO/VBO/EBO lifecycle, render loop, resize, cleanup
+
+Tests for Camera/Logger/Flower run headless; Shader/Renderer use a hidden GLFW context (auto-skipped if no display).
 
 ## Packaging
 

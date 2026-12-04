@@ -44,7 +44,7 @@ Application::~Application() {
 
 bool Application::initialize() {
     FLOG_TRACE("Initializing GLFW");
-    if (!glfwInit()) {
+    if (glfwInit() == 0) {
         FLOG_ERROR("Failed to initialize GLFW");
         return false;
     }
@@ -58,16 +58,16 @@ bool Application::initialize() {
 #endif
 
     pImpl_->window_ = glfwCreateWindow(pImpl_->width_, pImpl_->height_, pImpl_->title_, nullptr, nullptr);
-    if (pImpl_->window_) {
+    if (pImpl_->window_ != nullptr) {
         GLFWmonitor* monitor = glfwGetPrimaryMonitor();
         const GLFWvidmode* mode = glfwGetVideoMode(monitor);
-        if (mode) {
+        if (mode != nullptr) {
             int x = (mode->width - pImpl_->width_) / 2;
             int y = (mode->height - pImpl_->height_) / 2;
             glfwSetWindowPos(pImpl_->window_, x, y);
         }
     }
-    if (!pImpl_->window_) {
+    if (pImpl_->window_ == nullptr) {
         FLOG_ERROR("Failed to create GLFW window");
         glfwTerminate();
         return false;
@@ -95,7 +95,7 @@ bool Application::initialize() {
 
 void Application::run() {
     FLOG_INFO("Starting render loop");
-    while (!glfwWindowShouldClose(pImpl_->window_)) {
+    while (glfwWindowShouldClose(pImpl_->window_) == 0) {
         auto currentTime = std::chrono::steady_clock::now();
         pImpl_->deltaTime_ = std::chrono::duration<float>(currentTime - pImpl_->lastTime_).count();
         pImpl_->lastTime_ = currentTime;
@@ -114,7 +114,7 @@ void Application::shutdown() {
     if (pImpl_->renderer_) {
         pImpl_->renderer_->cleanup();
     }
-    if (pImpl_->window_) {
+    if (pImpl_->window_ != nullptr) {
         glfwDestroyWindow(pImpl_->window_);
         pImpl_->window_ = nullptr;
     }
@@ -124,14 +124,15 @@ void Application::shutdown() {
 void Application::processInput(float deltaTime) {
     (void)deltaTime;
     if (glfwGetKey(pImpl_->window_, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-        glfwSetWindowShouldClose(pImpl_->window_, true);
+        glfwSetWindowShouldClose(pImpl_->window_, 1);
     }
 
 
     if (glfwGetMouseButton(pImpl_->window_, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
         if (!pImpl_->leftMousePressed_) {
             pImpl_->leftMousePressed_ = true;
-            double xpos, ypos;
+            double xpos;
+            double ypos;
             glfwGetCursorPos(pImpl_->window_, &xpos, &ypos);
             pImpl_->lastX_ = static_cast<float>(xpos);
             pImpl_->lastY_ = static_cast<float>(ypos);
@@ -159,8 +160,8 @@ void Application::render() {
 }
 
 void Application::framebufferSizeCallback(GLFWwindow* window, int width, int height) {
-    Application* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
-    if (app) {
+    auto* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
+    if (app != nullptr) {
         FLOG_DEBUG("Framebuffer resize: {}x{}", width, height);
         app->pImpl_->width_ = width;
         app->pImpl_->height_ = height;
@@ -170,8 +171,9 @@ void Application::framebufferSizeCallback(GLFWwindow* window, int width, int hei
 }
 
 void Application::mouseCallback(GLFWwindow* window, double xpos, double ypos) {
-    Application* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
-    if (!app || !app->pImpl_->leftMousePressed_) return;
+    auto* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
+    if ((app == nullptr) || !app->pImpl_->leftMousePressed_) { return;
+}
 
     if (app->pImpl_->firstMouse_) {
         app->pImpl_->lastX_ = static_cast<float>(xpos);
@@ -203,8 +205,8 @@ void Application::mouseCallback(GLFWwindow* window, double xpos, double ypos) {
 
 void Application::scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
     (void)xoffset;
-    Application* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
-    if (app) {
+    auto* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
+    if (app != nullptr) {
         app->pImpl_->camera_->processMouseScroll(static_cast<float>(yoffset));
     }
 }

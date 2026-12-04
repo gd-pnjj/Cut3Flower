@@ -60,13 +60,13 @@ void Flower::generatePetal(float angleOffset, std::vector<Vertex>& vertices, std
         float x2 = (baseRadius - width) * cos(angle);
         float z2 = (baseRadius - width) * sin(angle);
 
-        Vertex v1;
+        Vertex v1{};
         v1.position = glm::vec3(x1, centerY + height, z1);
         v1.normal = glm::vec3(0.0f, 1.0f, 0.0f);
         v1.texCoord = glm::vec2(t, 0.0f);
         vertices.push_back(v1);
 
-        Vertex v2;
+        Vertex v2{};
         v2.position = glm::vec3(x2, centerY + height, z2);
         v2.normal = glm::vec3(0.0f, 1.0f, 0.0f);
         v2.texCoord = glm::vec2(t, 1.0f);
@@ -74,7 +74,7 @@ void Flower::generatePetal(float angleOffset, std::vector<Vertex>& vertices, std
     }
 
     for (int seg = 0; seg < petalSegments_; ++seg) {
-        unsigned int base = indexOffset + seg * 2;
+        unsigned int base = indexOffset + (seg * 2);
         indices.push_back(base);
         indices.push_back(base + 1);
         indices.push_back(base + 2);
@@ -91,7 +91,7 @@ void Flower::generateCenter(std::vector<Vertex>& vertices, std::vector<unsigned 
     const float height = 0.05f;
 
     FLOG_TRACE("Generating flower center - segments: {}, radius: {}", segments, radius);
-    Vertex center;
+    Vertex center{};
     center.position = glm::vec3(0.0f, height, 0.0f);
     center.normal = glm::vec3(0.0f, 1.0f, 0.0f);
     center.texCoord = glm::vec2(0.5f, 0.5f);
@@ -102,10 +102,10 @@ void Flower::generateCenter(std::vector<Vertex>& vertices, std::vector<unsigned 
         float x = radius * cos(angle);
         float z = radius * sin(angle);
 
-        Vertex v;
+        Vertex v{};
         v.position = glm::vec3(x, 0.0f, z);
         v.normal = glm::vec3(0.0f, 1.0f, 0.0f);
-        v.texCoord = glm::vec2(0.5f + 0.5f * cos(angle), 0.5f + 0.5f * sin(angle));
+        v.texCoord = glm::vec2(0.5f + (0.5f * cos(angle)), 0.5f + (0.5f * sin(angle)));
         vertices.push_back(v);
     }
 
@@ -130,7 +130,7 @@ void Flower::generateStem(std::vector<Vertex>& vertices, std::vector<unsigned in
             float x = radius * cos(angle);
             float z = radius * sin(angle);
 
-            Vertex v;
+            Vertex v{};
             v.position = glm::vec3(x, y, z);
             v.normal = glm::normalize(glm::vec3(x, 0.0f, z));
             v.texCoord = glm::vec2(static_cast<float>(i) / segments, static_cast<float>(ring) / 2.0f);
@@ -140,10 +140,10 @@ void Flower::generateStem(std::vector<Vertex>& vertices, std::vector<unsigned in
 
     for (int ring = 0; ring < 2; ++ring) {
         for (int i = 0; i < segments; ++i) {
-            unsigned int current = indexOffset + ring * (segments + 1) + i;
-            unsigned int next = indexOffset + ring * (segments + 1) + i + 1;
-            unsigned int currentNext = indexOffset + (ring + 1) * (segments + 1) + i;
-            unsigned int nextNext = indexOffset + (ring + 1) * (segments + 1) + i + 1;
+            unsigned int current = indexOffset + (ring * (segments + 1)) + i;
+            unsigned int next = indexOffset + (ring * (segments + 1)) + i + 1;
+            unsigned int currentNext = indexOffset + ((ring + 1) * (segments + 1)) + i;
+            unsigned int nextNext = indexOffset + ((ring + 1) * (segments + 1)) + i + 1;
 
             indices.push_back(current);
             indices.push_back(next);

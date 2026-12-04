@@ -35,47 +35,53 @@ public:
     void setConsoleLevel(LogLevel level);
     void setFileLevel(LogLevel level);
     void setGlobalLevel(LogLevel level);
-    LogLevel getConsoleLevel() const;
-    LogLevel getFileLevel() const;
+    [[nodiscard]] LogLevel getConsoleLevel() const;
+    [[nodiscard]] LogLevel getFileLevel() const;
 
-    std::shared_ptr<spdlog::logger> getSpdLogger() const;
+    [[nodiscard]] std::shared_ptr<spdlog::logger> getSpdLogger() const;
 
     // Use spdlog's fmt directly (works with C++17)
     template<typename... Args>
     void trace(const char* fmt, Args&&... args) {
-        if (logger_) logger_->trace(fmt, std::forward<Args>(args)...);
+        if (logger_) { logger_->trace(fmt, std::forward<Args>(args)...);
+}
     }
 
     template<typename... Args>
     void debug(const char* fmt, Args&&... args) {
-        if (logger_) logger_->debug(fmt, std::forward<Args>(args)...);
+        if (logger_) { logger_->debug(fmt, std::forward<Args>(args)...);
+}
     }
 
     template<typename... Args>
     void info(const char* fmt, Args&&... args) {
-        if (logger_) logger_->info(fmt, std::forward<Args>(args)...);
+        if (logger_) { logger_->info(fmt, std::forward<Args>(args)...);
+}
     }
 
     template<typename... Args>
     void warn(const char* fmt, Args&&... args) {
-        if (logger_) logger_->warn(fmt, std::forward<Args>(args)...);
+        if (logger_) { logger_->warn(fmt, std::forward<Args>(args)...);
+}
     }
 
     template<typename... Args>
     void error(const char* fmt, Args&&... args) {
-        if (logger_) logger_->error(fmt, std::forward<Args>(args)...);
+        if (logger_) { logger_->error(fmt, std::forward<Args>(args)...);
+}
     }
 
     template<typename... Args>
     void critical(const char* fmt, Args&&... args) {
-        if (logger_) logger_->critical(fmt, std::forward<Args>(args)...);
+        if (logger_) { logger_->critical(fmt, std::forward<Args>(args)...);
+}
     }
 
-    bool shouldLog(LogLevel level) const {
+    [[nodiscard]] bool shouldLog(LogLevel level) const {
         return logger_ && logger_->should_log(level);
     }
 
-    std::filesystem::path getLogFilePath() const;
+    [[nodiscard]] std::filesystem::path getLogFilePath() const;
 
     void flush();
 

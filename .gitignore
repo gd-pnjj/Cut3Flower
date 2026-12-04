@@ -76,3 +76,5 @@ _CPack_Packages/
 
 # Test Install
 install-test/
+
+.vscode/

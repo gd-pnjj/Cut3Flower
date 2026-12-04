@@ -8,7 +8,7 @@ class Renderer;
 
 class Application {
 public:
-    Application(int width = 800, int height = 600, const char* title = "3D Flower");
+    explicit Application(int width = 800, int height = 600, const char* title = "3D Flower");
     ~Application();
 
     Application(const Application&) = delete;

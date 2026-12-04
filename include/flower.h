@@ -11,18 +11,18 @@ struct Vertex {
 
 class Flower {
 public:
-    Flower(int petalCount = 8, int petalSegments = 16, float petalLength = 1.0f, float petalWidth = 0.5f);
+    explicit Flower(int petalCount = 8, int petalSegments = 16, float petalLength = 1.0f, float petalWidth = 0.5f);
     
-    const std::vector<Vertex>& getVertices() const;
-    const std::vector<unsigned int>& getIndices() const;
-    int getVertexCount() const;
-    int getIndexCount() const;
+    [[nodiscard]] const std::vector<Vertex>& getVertices() const;
+    [[nodiscard]] const std::vector<unsigned int>& getIndices() const;
+    [[nodiscard]] int getVertexCount() const;
+    [[nodiscard]] int getIndexCount() const;
 
 private:
     void generateGeometry();
     void generatePetal(float angleOffset, std::vector<Vertex>& vertices, std::vector<unsigned int>& indices, unsigned int& indexOffset);
-    void generateCenter(std::vector<Vertex>& vertices, std::vector<unsigned int>& indices, unsigned int& indexOffset);
-    void generateStem(std::vector<Vertex>& vertices, std::vector<unsigned int>& indices, unsigned int& indexOffset);
+    static void generateCenter(std::vector<Vertex>& vertices, std::vector<unsigned int>& indices, unsigned int& indexOffset);
+    static void generateStem(std::vector<Vertex>& vertices, std::vector<unsigned int>& indices, unsigned int& indexOffset);
 
     std::vector<Vertex> vertices_;
     std::vector<unsigned int> indices_;
